@@ -1,2 +1,35 @@
-# Lume-Digital
+# Lume Digital
+
 Lume é um projeto de extensão comunitária que busca ajudar pessoas a reduzir a exposição a conteúdos adultos e desenvolver hábitos digitais mais saudáveis. A proposta é oferecer ferramentas voluntárias de bloqueio e proteção, respeitando a privacidade, a autonomia e o direito de recuperar o acesso às próprias configurações.
+
+> “Lume Digital” é o nome de trabalho; o nome definitivo ainda precisa ser confirmado.
+
+## Objetivos
+
+- Apoiar o bem-estar digital no uso individual e em ações comunitárias.
+- Oferecer bloqueio configurável de conteúdo e barreiras contra desativação impulsiva.
+- Manter o contato de confiança ou a autorização externa como opção, não como requisito.
+- Tratar privacidade, consentimento, acessibilidade e recuperação segura como prioridades.
+
+## Plataformas planejadas
+
+- **Windows:** interface em Electron e serviço de proteção separado em C#/.NET.
+- **Android:** aplicativo nativo em Kotlin.
+
+A arquitetura de filtragem ainda precisa ser validada em protótipos.
+
+## Primeiro lançamento: MVP
+
+O MVP proposto inclui configuração explicada, bloqueio por domínio ou categoria, indicação clara do estado da proteção e **Protection Lock** com período de espera e caminho de recuperação. Esses recursos ainda não estão implementados.
+
+Sincronização, contas, painel administrativo, relatórios a terceiros, análise de conteúdo HTTPS e classificação por IA ficam fora do escopo inicial.
+
+## Privacidade e limites
+
+O MVP deve processar dados localmente e não incluir telemetria ou histórico de URLs. O bloqueio por DNS cobre nomes de domínio, não caminhos ou conteúdo de páginas HTTPS. VPNs, proxies, DNS privado ou próprio do navegador e outras rotas podem reduzir a cobertura. Nenhum filtro é impossível de contornar.
+
+Protection Lock deve criar uma pausa antes de mudanças impulsivas, sem impedir a recuperação ou remoção pelo titular do dispositivo.
+
+## Decisões ainda em aberto
+
+O nome definitivo, a distribuição e a licença ainda não foram escolhidos. Consulte os documentos em `docs/` para requisitos, arquitetura proposta e etapas de desenvolvimento.
