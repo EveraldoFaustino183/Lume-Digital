@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f2">
+  <title>Demonstração — Lume Digital</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body class="demo-body">
+  <header class="demo-header wrap">
+    <a class="brand" href="index.html" aria-label="Voltar ao início do Lume">
+      <span class="brand-mark" aria-hidden="true">L</span><span><strong>Lume</strong><small>digital</small></span>
+    </a>
+    <a class="text-link" href="index.html">← Voltar ao site</a>
+  </header>
+
+  <main class="demo-shell wrap">
+    <div class="demo-notice" role="note"><span aria-hidden="true">ⓘ</span><div><strong>Demonstração interativa</strong><p>Os controles abaixo são exemplos visuais. Eles não filtram a rede, não ativam proteção no dispositivo e não salvam dados.</p></div></div>
+    <div class="demo-layout">
+      <aside class="demo-sidebar">
+        <p class="eyebrow">Seu espaço</p>
+        <nav class="demo-nav" aria-label="Telas da demonstração">
+          <button class="nav-item active" type="button" data-screen="overview" aria-current="page"><span>◫</span> Visão geral</button>
+          <button class="nav-item" type="button" data-screen="rules"><span>◉</span> Regras de exemplo</button>
+          <button class="nav-item" type="button" data-screen="lock"><span>◷</span> Protection Lock</button>
+          <button class="nav-item" type="button" data-screen="privacy"><span>◇</span> Privacidade</button>
+        </nav>
+        <div class="sidebar-note"><span class="status-dot"></span> Protótipo local</div>
+      </aside>
+
+      <div class="demo-content">
+        <section class="screen active" id="screen-overview" aria-labelledby="overview-title">
+          <p class="eyebrow">Painel de exemplo</p><h1 id="overview-title" tabindex="-1">Visão geral</h1>
+          <p class="screen-intro">Um resumo simples do estado da proteção, sem acompanhar sua navegação.</p>
+          <div class="status-card">
+            <div class="status-copy"><span class="large-icon">✦</span><div><p class="eyebrow">Estado simulado</p><h2 id="protection-state">Proteção demonstrativa ligada</h2><p id="protection-detail">Este estado existe apenas nesta demonstração.</p></div></div>
+            <button class="button button-outline" type="button" id="toggle-protection" aria-pressed="true">Simular desligamento</button>
+          </div>
+          <div class="content-grid">
+            <article class="panel"><div class="panel-heading"><div><p class="eyebrow">Exemplos</p><h2>Regras ativas</h2></div><span class="count-pill" id="rule-count">2</span></div><p>Uma lista ilustrativa de regras definidas pela pessoa.</p><button class="text-button" type="button" data-go="rules">Ver regras de exemplo →</button></article>
+            <article class="panel"><p class="eyebrow">Pausa intencional</p><h2>Protection Lock</h2><p>Uma proposta para tornar mudanças impulsivas mais deliberadas, mantendo recuperação acessível.</p><button class="text-button" type="button" data-go="lock">Conhecer a ideia →</button></article>
+          </div>
+          <article class="panel mock-activity"><div><p class="eyebrow">Semanas de exemplo</p><h2>Atividade</h2><p>Dados fictícios para mostrar uma possível visualização. Nenhum uso foi medido.</p></div><div class="bars" aria-label="Gráfico ilustrativo de atividade, não baseado em dados reais"><span style="--bar:34%"><i>Seg</i></span><span style="--bar:58%"><i>Ter</i></span><span style="--bar:44%"><i>Qua</i></span><span style="--bar:72%"><i>Qui</i></span><span style="--bar:48%"><i>Sex</i></span><span style="--bar:28%"><i>Sáb</i></span><span style="--bar:39%"><i>Dom</i></span></div></article>
+        </section>
+
+        <section class="screen" id="screen-rules" aria-labelledby="rules-title" hidden>
+          <p class="eyebrow">Configuração conceitual</p><h1 id="rules-title" tabindex="-1">Regras de exemplo</h1>
+          <p class="screen-intro">Uma ideia de como alguém poderia revisar uma lista local. Os domínios não são bloqueados por esta página.</p>
+          <article class="panel"><h2>Lista ilustrativa</h2><p class="muted">Exemplos fictícios, sem categorias ou sites reais.</p><ul class="rule-list" id="rule-list"><li><span><b class="rule-dot"></b> exemplo-um.test</span><span class="tag">Exemplo</span></li><li><span><b class="rule-dot"></b> exemplo-dois.test</span><span class="tag">Exemplo</span></li></ul>
+            <form class="add-rule" id="add-rule-form"><label for="domain-input">Adicionar um domínio de exemplo</label><div><input id="domain-input" name="domain" type="text" placeholder="exemplo.test" autocomplete="off" maxlength="100" required><button class="button" type="submit">Adicionar</button></div><p class="inline-message" id="rule-message" aria-live="polite"></p></form>
+          </article>
+        </section>
+
+        <section class="screen" id="screen-lock" aria-labelledby="lock-title" hidden>
+          <p class="eyebrow">Recurso em estudo</p><h1 id="lock-title" tabindex="-1">Protection Lock</h1>
+          <p class="screen-intro">A proposta é acrescentar uma pausa antes de alterar uma proteção, sem tirar da pessoa o controle e a possibilidade de recuperação.</p>
+          <article class="lock-card"><span class="lock-icon">◷</span><p class="eyebrow">Demonstração de interface</p><h2 id="lock-state">Pausa ainda não simulada</h2><p id="lock-detail">O período de espera e os detalhes de recuperação ainda precisam ser definidos com usuários.</p><button class="button" type="button" id="toggle-lock" aria-pressed="false">Simular ativação</button></article>
+          <div class="notice-soft"><strong>Princípio de segurança</strong><p>O Protection Lock não deve prometer ser impossível de contornar. O titular precisa ter uma forma segura e documentada de recuperar as configurações e remover o aplicativo.</p></div>
+        </section>
+
+        <section class="screen" id="screen-privacy" aria-labelledby="privacy-title" hidden>
+          <p class="eyebrow">Transparência</p><h1 id="privacy-title" tabindex="-1">Privacidade</h1>
+          <p class="screen-intro">A privacidade por padrão é uma diretriz do projeto, ainda a ser validada durante o desenvolvimento.</p>
+          <div class="content-grid privacy-grid"><article class="panel"><span class="card-icon">01</span><h2>Esta demonstração</h2><p>Roda no navegador e não envia nem salva os valores inseridos. Ao atualizar a página, as alterações de exemplo desaparecem.</p></article><article class="panel"><span class="card-icon">02</span><h2>Produto futuro</h2><p>O plano inicial prioriza processamento local e coleta mínima. Qualquer recurso futuro que compartilhe dados exigirá decisão e consentimento explícitos.</p></article></div>
+          <div class="notice-soft"><strong>Limites do bloqueio</strong><p>Filtragem por DNS pode ajudar com domínios, mas não lê o conteúdo de páginas HTTPS e pode ter lacunas. Nenhum bloqueador deve prometer proteção total.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer wrap"><span>Lume Digital · protótipo educativo</span><span>Sem bloqueio real ou coleta de dados</span></footer>
+</body>
+</html>
