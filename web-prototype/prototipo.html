@@ -46,25 +46,50 @@
         </section>
 
         <section class="screen" id="screen-rules" aria-labelledby="rules-title" hidden>
-          <p class="eyebrow">Configuração conceitual</p><h1 id="rules-title" tabindex="-1">Regras de exemplo</h1>
-          <p class="screen-intro">Uma ideia de como alguém poderia revisar uma lista local. Os domínios não são bloqueados por esta página.</p>
-          <article class="panel"><h2>Lista ilustrativa</h2><p class="muted">Exemplos fictícios, sem categorias ou sites reais.</p><ul class="rule-list" id="rule-list"><li><span><b class="rule-dot"></b> exemplo-um.test</span><span class="tag">Exemplo</span></li><li><span><b class="rule-dot"></b> exemplo-dois.test</span><span class="tag">Exemplo</span></li></ul>
-            <form class="add-rule" id="add-rule-form"><label for="domain-input">Adicionar um domínio de exemplo</label><div><input id="domain-input" name="domain" type="text" placeholder="exemplo.test" autocomplete="off" maxlength="100" required><button class="button" type="submit">Adicionar</button></div><p class="inline-message" id="rule-message" aria-live="polite"></p></form>
+          <p class="eyebrow">Configurações locais de demonstração</p><h1 id="rules-title" tabindex="-1">Regras de exemplo</h1>
+          <p class="screen-intro">Adicione regras fictícias e veja como o Lume poderia decidir. Esta simulação não bloqueia sites.</p>
+          <article class="panel"><h2>Lista local</h2><p class="muted">Regras salvas apenas neste navegador. Use domínios de exemplo, como exemplo.test.</p>
+            <ul class="rule-list" id="rule-list" aria-live="polite"></ul>
+            <form class="add-rule" id="add-rule-form"><label for="domain-input">Domínio</label><div class="rule-form-row"><input id="domain-input" name="domain" type="text" placeholder="exemplo.test" autocomplete="off" maxlength="253" required><select id="rule-action" name="action" aria-label="Ação da regra"><option value="block">Bloquear na simulação</option><option value="allow">Permitir como exceção</option></select><button class="button" type="submit">Adicionar</button></div><p class="inline-message" id="rule-message" aria-live="polite"></p></form>
           </article>
+          <article class="panel domain-check"><h2>Experimentar uma decisão</h2><p>Digite um domínio. O teste não acessa nem salva o endereço consultado.</p><form id="domain-check-form"><label for="domain-check-input">Domínio para simular</label><div class="rule-form-row"><input id="domain-check-input" name="domain" type="text" placeholder="sub.exemplo.test" autocomplete="off" maxlength="253" required><button class="button button-outline" type="submit">Simular</button></div></form><p id="domain-check-result" class="inline-message" aria-live="polite"></p></article>
         </section>
 
         <section class="screen" id="screen-lock" aria-labelledby="lock-title" hidden>
-          <p class="eyebrow">Recurso em estudo</p><h1 id="lock-title" tabindex="-1">Protection Lock</h1>
-          <p class="screen-intro">A proposta é acrescentar uma pausa antes de alterar uma proteção, sem tirar da pessoa o controle e a possibilidade de recuperação.</p>
-          <article class="lock-card"><span class="lock-icon">◷</span><p class="eyebrow">Demonstração de interface</p><h2 id="lock-state">Pausa ainda não simulada</h2><p id="lock-detail">O período de espera e os detalhes de recuperação ainda precisam ser definidos com usuários.</p><button class="button" type="button" id="toggle-lock" aria-pressed="false">Simular ativação</button></article>
-          <div class="notice-soft"><strong>Princípio de segurança</strong><p>O Protection Lock não deve prometer ser impossível de contornar. O titular precisa ter uma forma segura e documentada de recuperar as configurações e remover o aplicativo.</p></div>
+          <p class="eyebrow">Fluxo de produto em validação</p><h1 id="lock-title" tabindex="-1">Protection Lock</h1>
+          <p class="screen-intro">Escolha um nível de proteção e veja como uma pausa antes de uma mudança poderia funcionar. Esta tela é uma simulação: não bloqueia configurações do dispositivo.</p>
+          <article class="panel lock-settings">
+            <label for="protection-level">Nível de proteção</label>
+            <select id="protection-level" name="protection-level">
+              <option value="simple">Básico</option>
+              <option value="balanced">Com pausa</option>
+              <option value="maximum">Pausa e contato opcional</option>
+            </select>
+            <p id="level-description" class="muted" aria-live="polite">Proteção básica, sem espera simulada para solicitar uma mudança.</p>
+            <label class="checkbox-row" id="contact-option" hidden><input id="trusted-contact-toggle" type="checkbox"> Incluir contato de segurança nesta simulação</label>
+            <p class="muted" id="contact-explanation" hidden>Nenhum contato ou dado pessoal é solicitado ou armazenado.</p>
+          </article>
+          <article class="lock-card">
+            <span class="lock-icon" aria-hidden="true">◷</span><p class="eyebrow">Estado da demonstração</p>
+            <h2 id="lock-state">Protection Lock desligado</h2>
+            <p id="lock-detail" aria-live="polite">Ative a simulação para experimentar o fluxo.</p>
+            <button class="button" type="button" id="toggle-lock">Ativar simulação</button>
+            <button class="button button-outline" type="button" id="request-pause" hidden>Solicitar pausa na proteção</button>
+            <div id="change-request" class="change-request" hidden aria-live="polite">
+              <p id="change-request-status"></p>
+              <button class="button button-outline" type="button" id="confirm-change" hidden>Confirmar mudança simulada</button>
+              <button class="text-button" type="button" id="cancel-change">Cancelar pedido</button>
+            </div>
+          </article>
+          <div class="notice-soft"><strong>Limites e recuperação</strong><p>O produto real ainda precisa definir os períodos de espera e o fluxo de recuperação com usuários. O Protection Lock deverá criar uma pausa, sem impedir o titular de recuperar as configurações ou remover o aplicativo.</p></div>
+          <p class="fine-print">As contagens aceleradas de 10 e 20 segundos são apenas para visualizar o fluxo; não representam durações definidas para o produto.</p>
         </section>
 
         <section class="screen" id="screen-privacy" aria-labelledby="privacy-title" hidden>
           <p class="eyebrow">Transparência</p><h1 id="privacy-title" tabindex="-1">Privacidade</h1>
-          <p class="screen-intro">A privacidade por padrão é uma diretriz do projeto, ainda a ser validada durante o desenvolvimento.</p>
-          <div class="content-grid privacy-grid"><article class="panel"><span class="card-icon">01</span><h2>Esta demonstração</h2><p>Roda no navegador e não envia nem salva os valores inseridos. Ao atualizar a página, as alterações de exemplo desaparecem.</p></article><article class="panel"><span class="card-icon">02</span><h2>Produto futuro</h2><p>O plano inicial prioriza processamento local e coleta mínima. Qualquer recurso futuro que compartilhe dados exigirá decisão e consentimento explícitos.</p></article></div>
-          <div class="notice-soft"><strong>Limites do bloqueio</strong><p>Filtragem por DNS pode ajudar com domínios, mas não lê o conteúdo de páginas HTTPS e pode ter lacunas. Nenhum bloqueador deve prometer proteção total.</p></div>
+          <p class="screen-intro">Esta demonstração funciona no seu navegador e não envia dados para um servidor.</p>
+          <div class="content-grid privacy-grid"><article class="panel"><span class="card-icon">01</span><h2>O que fica salvo</h2><p>As regras e o nível escolhido podem ficar armazenados localmente neste navegador. Os domínios digitados na simulação de decisão não são guardados.</p></article><article class="panel"><span class="card-icon">02</span><h2>Controle dos dados</h2><p>Você pode apagar as regras e preferências desta demonstração quando quiser.</p><button class="button button-outline" type="button" id="clear-demo-data">Apagar dados locais</button><p id="privacy-message" class="inline-message" aria-live="polite"></p></article></div>
+          <div class="notice-soft"><strong>Limites do bloqueio</strong><p>Esta página não bloqueia tráfego nem altera o dispositivo. Um produto futuro precisará de um componente próprio por sistema operacional. A filtragem por DNS pode limitar domínios, mas não lê o conteúdo de páginas HTTPS e pode ter lacunas.</p></div>
         </section>
       </div>
     </div>

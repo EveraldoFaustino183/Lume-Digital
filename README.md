@@ -33,3 +33,8 @@ Protection Lock deve criar uma pausa antes de mudanças impulsivas, sem impedir 
 ## Decisões ainda em aberto
 
 O nome definitivo, a distribuição e a licença ainda não foram escolhidos. Consulte os documentos em `docs/` para requisitos, arquitetura proposta e etapas de desenvolvimento.
+## Estado atual do desenvolvimento
+
+- `web-prototype/` contém um protótipo local com regras fictícias persistidas no navegador, avaliação demonstrativa de domínios e fluxo visual do Protection Lock. Ele não bloqueia tráfego.
+- `windows/Lume.Protection.Core/` contém avaliação local de regras DNS e um fluxo de Protection Lock em memória. Ainda não integra ao serviço do Windows nem modifica a rede.
+- Consulte `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` e `AGENTS.md` antes de ampliar o escopo.
