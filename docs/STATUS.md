@@ -1,6 +1,6 @@
 # Estado de implementação
 
-Atualizado em 3 de dezembro de 2026. Este arquivo diferencia o que existe no código das integrações ainda necessárias.
+Atualizado em 5 de dezembro de 2026. Este arquivo diferencia o que existe no código das integrações ainda necessárias.
 
 ## Demonstração web
 
@@ -17,15 +17,27 @@ Atualizado em 3 de dezembro de 2026. Este arquivo diferencia o que existe no có
 - Coordenador em memória para ativar o Protection Lock, solicitar uma pausa, cancelar e confirmar após o atraso configurado.
 - A lógica ainda não é persistente, não autentica quem solicita a mudança e não está conectada à UI ou ao sistema operacional.
 
+## Interface Windows (Electron)
+
+- `windows/Lume.Desktop/` contém a primeira casca desktop em Electron, com navegação, regras locais, simulador e preferências do Protection Lock.
+- A interface salva as configurações no perfil local do app, expõe somente operações IPC específicas e mantém o renderer sem acesso a Node.js.
+- A interface ainda não está conectada ao núcleo C# ou a um serviço Windows; as regras não bloqueiam tráfego.
+- O processo Electron foi iniciado e a janela do app foi identificada. O conteúdo renderizado ainda não foi confirmado visualmente.
+
 ## Ainda necessário para um MVP nativo
 
-- Compilar e verificar o núcleo com o SDK .NET 10.
+- Repetir o build do núcleo em um fluxo reprodutível e criar testes automatizados; o usuário relatou um build bem-sucedido do projeto `net10.0` usando o SDK .NET 11.0.100.
 - Definir persistência local versionada e recuperação do titular.
 - Projetar e validar a integração DNS do Windows, reversível, com comportamento claro em falhas.
-- Criar o serviço Windows e canal local restrito com a interface Electron.
+- Conectar a interface Electron ao núcleo C# por um canal local restrito.
+- Criar o serviço Windows e validar a integração de forma reversível.
 - Avaliar integração equivalente em Kotlin/Android respeitando a permissão do usuário e conflitos com VPN.
 - Testar falsos positivos, reinício, falhas de rede, recuperação, instalação, atualização e remoção.
 - Validar acessibilidade e privacidade com a comunidade e a instituição parceira.
+- Criar o app nativo Android; ainda não há implementação Android neste repositório.
+- Preparar empacotamento, assinatura, atualização e instruções de instalação/remoção para as duas plataformas.
+
+Nenhum teste automatizado foi executado nesta revisão. A execução da interface Electron não comprova bloqueio real nem prontidão para usuários.
 
 ## Decisões abertas
 

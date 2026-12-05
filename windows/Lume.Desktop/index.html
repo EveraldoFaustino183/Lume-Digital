@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <meta name="theme-color" content="#f4f6f1">
+  <title>Lume Digital</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#inicio" aria-label="Lume Digital — início">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span><strong>Lume</strong><small>digital</small></span>
+      </a>
+      <p class="sidebar-label">SEU ESPAÇO</p>
+      <nav class="navigation" aria-label="Navegação principal">
+        <button class="nav-button active" type="button" data-screen="home"><span aria-hidden="true">⌂</span> Visão geral</button>
+        <button class="nav-button" type="button" data-screen="rules"><span aria-hidden="true">◈</span> Regras locais</button>
+        <button class="nav-button" type="button" data-screen="lock"><span aria-hidden="true">◷</span> Protection Lock</button>
+        <button class="nav-button" type="button" data-screen="privacy"><span aria-hidden="true">◇</span> Privacidade</button>
+      </nav>
+      <div class="sidebar-foot">Versão de desenvolvimento<br>As configurações ficam neste aparelho.</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">BEM-ESTAR DIGITAL</span><p>Um espaço para navegar com intenção.</p></div>
+        <span class="local-badge"><span></span> Configuração local</span>
+      </header>
+
+      <section id="screen-home" class="screen" aria-labelledby="home-title">
+        <p class="eyebrow">VISÃO GERAL</p>
+        <h1 id="home-title" tabindex="-1">Bem-vindo ao Lume.</h1>
+        <p class="screen-intro">Escolha com calma como quer organizar sua experiência digital. Você controla as configurações deste aparelho.</p>
+        <article class="service-card" role="status" aria-live="polite">
+          <span class="service-icon" aria-hidden="true">!</span>
+          <div><strong id="service-title">Bloqueio ainda não conectado</strong><p id="service-message">O serviço do Windows ainda não está conectado. As regras salvas não bloqueiam o tráfego.</p></div>
+        </article>
+        <div class="overview-grid">
+          <article class="summary-card"><span class="card-symbol" aria-hidden="true">◈</span><p class="card-label">REGRAS LOCAIS</p><strong id="home-rule-count">0</strong><p>domínios configurados</p><button class="link-button" type="button" data-go="rules">Ver regras <span aria-hidden="true">→</span></button></article>
+          <article class="summary-card"><span class="card-symbol" aria-hidden="true">◷</span><p class="card-label">PROTECTION LOCK</p><strong id="home-lock-level">Básico</strong><p id="home-lock-note">Preferência salva localmente</p><button class="link-button" type="button" data-go="lock">Revisar opção <span aria-hidden="true">→</span></button></article>
+        </div>
+        <p class="caution-note"><strong>Sobre esta versão</strong> A interface já guarda suas regras neste aparelho. A integração que aplicaria bloqueios no Windows ainda não foi implementada.</p>
+      </section>
+
+      <section id="screen-rules" class="screen" aria-labelledby="rules-title" hidden>
+        <p class="eyebrow">CONFIGURAÇÃO LOCAL</p>
+        <h1 id="rules-title" tabindex="-1">Regras de domínio</h1>
+        <p class="screen-intro">Adicione um domínio para sua lista pessoal. Esta versão salva e simula a regra, mas ainda não a aplica à navegação.</p>
+        <article class="panel">
+          <div class="panel-heading"><div><h2>Seus domínios</h2><p>Uma regra se aplica ao domínio e aos subdomínios.</p></div><span class="count-pill" id="rule-count">0</span></div>
+          <ul class="rule-list" id="rule-list" aria-label="Domínios configurados"></ul>
+          <form id="add-rule-form" class="rule-form">
+            <label for="domain-input">Domínio</label>
+            <div class="rule-controls"><input id="domain-input" name="domain" type="text" inputmode="url" autocomplete="off" placeholder="exemplo.com" maxlength="253" required><select id="rule-action" name="action" aria-label="Ação para o domínio"><option value="block">Bloquear</option><option value="allow">Permitir</option></select><button class="button" type="submit">Salvar regra</button></div>
+            <p class="field-help">Digite só o domínio, sem https://, caminho ou asterisco. O salvamento é local.</p>
+            <p class="inline-message" id="rule-message" role="status" aria-live="polite"></p>
+          </form>
+          <button class="quiet-button" id="clear-rules" type="button">Apagar todas as regras</button>
+        </article>
+        <article class="panel simulator">
+          <h2>Simular uma regra</h2><p>O teste usa as regras salvas. O domínio digitado não é guardado.</p>
+          <form id="domain-check-form"><label for="domain-check-input">Domínio para consulta</label><div class="rule-controls"><input id="domain-check-input" name="domain" type="text" inputmode="url" autocomplete="off" placeholder="sub.exemplo.com" maxlength="253" required><button class="button button-secondary" type="submit">Simular</button></div></form>
+          <p class="inline-message" id="domain-check-result" role="status" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section id="screen-lock" class="screen" aria-labelledby="lock-title" hidden>
+        <p class="eyebrow">PREFERÊNCIA DO APP</p>
+        <h1 id="lock-title" tabindex="-1">Protection Lock</h1>
+        <p class="screen-intro">Escolha uma ideia de proteção para avaliar. Nesta versão, o nível é apenas uma preferência: não cria espera nem impede mudanças no sistema.</p>
+        <article class="panel lock-panel">
+          <label for="protection-level">Nível de Protection Lock</label>
+          <select id="protection-level" name="protection-level">
+            <option value="basic">Básico — sem etapa adicional</option>
+            <option value="pause">Com pausa — fluxo futuro com período de reflexão</option>
+            <option value="pause-with-contact">Com pausa e contato — contato é opcional e ainda não configurável</option>
+          </select>
+          <p id="level-message" class="inline-message" role="status" aria-live="polite"></p>
+        </article>
+        <p class="caution-note"><strong>Recuperação e autonomia</strong> O titular do aparelho sempre deverá ter um caminho de recuperação e remoção. O Protection Lock real ainda não foi implementado.</p>
+      </section>
+
+      <section id="screen-privacy" class="screen" aria-labelledby="privacy-title" hidden>
+        <p class="eyebrow">TRANSPARÊNCIA</p>
+        <h1 id="privacy-title" tabindex="-1">Privacidade</h1>
+        <p class="screen-intro">Esta primeira versão guarda apenas as regras de domínio e o nível escolhido, em um arquivo local de configurações do app.</p>
+        <div class="privacy-grid">
+          <article class="panel"><span class="card-symbol" aria-hidden="true">01</span><h2>Sem histórico de navegação</h2><p>O app não registra páginas visitadas, caminhos de URL nem consultas DNS. O simulador não salva o domínio consultado.</p></article>
+          <article class="panel"><span class="card-symbol" aria-hidden="true">02</span><h2>Dados neste aparelho</h2><p>Não há conta, sincronização, telemetria ou envio para servidor nesta versão. Você pode apagar as regras locais quando quiser.</p><button class="button button-secondary" id="clear-local-data" type="button">Apagar regras salvas</button><p class="inline-message" id="privacy-message" role="status" aria-live="polite"></p></article>
+        </div>
+        <p class="caution-note"><strong>Limite do produto</strong> Filtragem por domínio não revela conteúdo de páginas HTTPS e pode ter lacunas por VPN, proxy ou DNS próprio do navegador. Nenhum bloqueador deve prometer proteção absoluta.</p>
+      </section>
+
+      <footer class="app-footer">Lume Digital · nome de trabalho · versão em desenvolvimento</footer>
+    </main>
+  </div>
+</body>
+</html>

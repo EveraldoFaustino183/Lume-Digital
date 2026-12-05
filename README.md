@@ -20,7 +20,7 @@ A arquitetura de filtragem ainda precisa ser validada em protótipos.
 
 ## Primeiro lançamento: MVP
 
-O MVP proposto inclui configuração explicada, bloqueio por domínio ou categoria, indicação clara do estado da proteção e **Protection Lock** com período de espera e caminho de recuperação. Esses recursos ainda não estão implementados.
+O objetivo da primeira release é um MVP para usuários, nas plataformas Windows e Android, com configuração explicada, bloqueio efetivo por domínio ou categoria, indicação clara do estado da proteção e **Protection Lock** com período de espera e caminho de recuperação. Esses recursos ainda não estão implementados como proteção do tráfego ou do sistema.
 
 Sincronização, contas, painel administrativo, relatórios a terceiros, análise de conteúdo HTTPS e classificação por IA ficam fora do escopo inicial.
 
@@ -33,8 +33,13 @@ Protection Lock deve criar uma pausa antes de mudanças impulsivas, sem impedir 
 ## Decisões ainda em aberto
 
 O nome definitivo, a distribuição e a licença ainda não foram escolhidos. Consulte os documentos em `docs/` para requisitos, arquitetura proposta e etapas de desenvolvimento.
+
+## Preparação da release
+
+O repositório ainda não está pronto para distribuição a usuários. Consulte [`docs/STATUS.md`](docs/STATUS.md), [`docs/ROADMAP.md`](docs/ROADMAP.md) e [`docs/RELEASE_READINESS.md`](docs/RELEASE_READINESS.md) para ver o estado atual, os impedimentos e os critérios de liberação. Nenhuma versão foi publicada ou marcada como release.
 ## Estado atual do desenvolvimento
 
 - `web-prototype/` contém um protótipo local com regras fictícias persistidas no navegador, avaliação demonstrativa de domínios e fluxo visual do Protection Lock. Ele não bloqueia tráfego.
 - `windows/Lume.Protection.Core/` contém avaliação local de regras DNS e um fluxo de Protection Lock em memória. Ainda não integra ao serviço do Windows nem modifica a rede.
+- `windows/Lume.Desktop/` contém a primeira interface Electron para Windows, com configurações locais e simulador. Ainda não aplica bloqueios nem está conectada ao serviço C#.
 - Consulte `docs/REQUIREMENTS.md`, `docs/ARCHITECTURE.md`, `docs/ROADMAP.md` e `AGENTS.md` antes de ampliar o escopo.

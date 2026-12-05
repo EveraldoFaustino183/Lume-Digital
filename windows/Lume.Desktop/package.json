@@ -1,0 +1,13 @@
+{
+  "name": "lume-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Interface Electron local do Lume Digital para Windows",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "45.6.1"
+  }
+}
