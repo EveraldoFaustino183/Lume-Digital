@@ -14,7 +14,7 @@ Atualizado em 5 de dezembro de 2026. Este arquivo diferencia o que existe no có
 ## Núcleo C#
 
 - Avaliação de regras por domínio com normalização IDN, validação de hostname, precedência da regra mais específica e bloqueio em conflito na mesma especificidade.
-- Codec DNS experimental para ler consultas de uma pergunta e montar respostas NXDOMAIN/SERVFAIL/FORMERR; compilado, ainda sem verificação de tráfego em execução.
+- Codec DNS experimental para ler consultas de uma pergunta e montar respostas NXDOMAIN/SERVFAIL/FORMERR; exercitado por smoke tests em casos selecionados, sem fuzzing ou cobertura completa do protocolo.
 - Coordenador em memória para ativar o Protection Lock, solicitar uma pausa, cancelar e confirmar após o atraso configurado.
 - A lógica ainda não é persistente, não autentica quem solicita a mudança e não está conectada à UI ou ao sistema operacional.
 
@@ -36,9 +36,9 @@ Atualizado em 5 de dezembro de 2026. Este arquivo diferencia o que existe no có
 
 ## Ainda necessário para um MVP nativo
 
-- Criar uma suíte automatizada persistente para o núcleo e o proxy; o build já foi reexecutado, mas os 17 checks do núcleo foram um harness temporário.
+- Expandir a suíte persistente para mais casos de DNS, falhas e persistência quando esses componentes forem implementados.
 - Definir persistência local versionada e recuperação do titular.
-- Validar o proxy DNS local em execução com consultas explicitamente direcionadas a loopback.
+- Integrar o proxy ao serviço e ao DNS do Windows de forma reversível; os testes atuais usam somente loopback e upstream falso local.
 - Transformar o proxy em serviço Windows e integrar Electron por IPC local restrito.
 - Implementar ativação/configuração DNS por interface com snapshot, restauração reversível e tratamento de mudanças de rede; ainda não redirecionar o DNS do sistema.
 - Conectar a interface Electron ao núcleo C# por um canal local restrito.
@@ -49,7 +49,7 @@ Atualizado em 5 de dezembro de 2026. Este arquivo diferencia o que existe no có
 - Criar o app nativo Android; ainda não há implementação Android neste repositório.
 - Preparar empacotamento, assinatura, atualização e instruções de instalação/remoção para as duas plataformas.
 
-Não existe suíte automatizada no repositório. Nesta revisão, um harness temporário executou 17 verificações do núcleo de regras e Protection Lock; validações sintáticas dos arquivos JavaScript e dependências Electron passaram. `npm start` permaneceu ativo por oito segundos após uma permissão temporária e localizada para o AppContainer, que foi removida em seguida; o conteúdo da janela não foi inspecionado visualmente. Nenhuma dessas verificações comprova bloqueio integrado do sistema ou prontidão para usuários.
+Há um runner de smoke tests persistente em `tests/Lume.Protection.SmokeTests/`, sem dependências externas. Os quatro grupos passaram nesta revisão: regras, Protection Lock, codec DNS e integração UDP/TCP com upstream falso local. Validações sintáticas dos arquivos JavaScript e dependências Electron também passaram. `npm start` permaneceu ativo por oito segundos após uma permissão temporária e localizada para o AppContainer, removida em seguida; o conteúdo da janela não foi inspecionado visualmente. Não há testes do serviço/DNS do Windows ou de Android; as verificações atuais não comprovam bloqueio integrado do sistema nem prontidão para usuários.
 
 ## Decisões abertas
 

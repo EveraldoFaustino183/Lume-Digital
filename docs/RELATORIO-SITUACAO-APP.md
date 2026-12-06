@@ -11,7 +11,7 @@ O projeto já tem uma demonstração web, uma interface desktop inicial, um núc
 
 Não há projeto Android Kotlin no repositório. Portanto, a primeira release para usuários depende de implementação e validação substanciais nas duas plataformas. A preparação das ferramentas de desenvolvimento foi concluída, mas a existência do SDK não comprova que o aplicativo esteja funcional.
 
-Este relatório descreve o estado do código e as decisões registradas. O build do proxy e checks direcionados foram executados nesta revisão; não existe suíte automatizada no repositório e não foi ensaiado bloqueio integrado ao DNS do sistema.
+Este relatório descreve o estado do código e as decisões registradas. O build do proxy e uma suíte persistente de smoke tests foram executados nesta revisão; não foi ensaiado bloqueio integrado ao DNS do sistema.
 
 ## Estado por componente
 
@@ -20,9 +20,9 @@ Este relatório descreve o estado do código e as decisões registradas. O build
 | `web-prototype/` | Demonstração responsiva com regras locais e simulações | Não recebe consultas DNS nem bloqueia sites ou configurações do aparelho |
 | `windows/Lume.Desktop/` | Interface Electron, preferências e regras locais, simulador e IPC interno restrito | Não se comunica com o núcleo C# ou um serviço Windows; as regras não filtram o tráfego |
 | `windows/Lume.Protection.Core/` | Avaliação de regras de domínio, codec DNS experimental e fluxo do Protection Lock em memória | Sem persistência, serviço, IPC ou integração com o sistema; o codec só foi exercitado nos casos limitados descritos neste relatório |
-| `windows/Lume.Protection.Dns/` | Proxy DNS de console que escuta em loopback, aplica regras de exemplo e encaminha consultas permitidas | Smoke tests cobrem bloqueio UDP/TCP e consulta malformada; encaminhamento permitido não foi testado; não configura o DNS do Windows nem funciona como serviço |
+| `windows/Lume.Protection.Dns/` | Proxy DNS de console que escuta em loopback, aplica regras de exemplo e encaminha consultas permitidas | Smoke tests cobrem bloqueio e encaminhamento UDP/TCP com upstream falso local e consultas malformadas; não configura o DNS do Windows nem funciona como serviço |
 | Android | Nenhum app ou projeto Kotlin encontrado | Sem filtragem, interface, consentimento de VPN, persistência ou recuperação |
-| Testes e distribuição | Não há suíte automatizada nem pacote final | Sem evidência de instalação, atualização, recuperação, assinatura ou remoção nas plataformas-alvo |
+| Testes e distribuição | Runner de smoke tests para núcleo/proxy; sem pacote final | Sem evidência de instalação, atualização, recuperação, assinatura ou remoção nas plataformas-alvo |
 
 ### Ferramentas de desenvolvimento
 
@@ -38,12 +38,12 @@ Essas ferramentas permitem iniciar a implementação. Ainda não há app Android
 ### Verificações executadas nesta revisão
 
 - `dotnet build` do projeto DNS e do núcleo referenciado: êxito, 0 avisos e 0 erros.
-- Harness temporário do núcleo: 17 casos passaram, cobrindo regras de domínio, normalização IDN, entradas inválidas e estados/espera/cancelamento do Protection Lock.
-- Proxy DNS em runtime, apenas em loopback: bloqueio respondeu NXDOMAIN por UDP e TCP; consulta malformada respondeu FORMERR. O teste não enviou consultas ao upstream nem alterou o DNS do Windows.
+- `dotnet run --project .\tests\Lume.Protection.SmokeTests\Lume.Protection.SmokeTests.csproj`: quatro grupos passaram, cobrindo regras, Protection Lock, codec e integração UDP/TCP. O upstream de teste é falso e local.
+- Proxy DNS em runtime, apenas em loopback: bloqueio respondeu NXDOMAIN por UDP e TCP, consulta malformada respondeu FORMERR e consultas permitidas foram encaminhadas a um upstream falso local. Nenhuma consulta foi enviada a um resolvedor externo e o DNS do Windows não foi alterado.
 - `node --check` nos scripts JavaScript do desktop e protótipo e `npm list --depth=0`: passaram.
 - `npm start` permaneceu ativo por oito segundos com o Electron iniciado. Foi necessária uma concessão temporária de leitura/execução somente em `node_modules/electron/dist` para o AppContainer; a permissão foi removida após o teste. A interface não foi inspecionada visualmente.
 
-Não há teste de Android, integração com serviço/DNS do Windows, encaminhamento DNS permitido ou pacote instalável porque essas partes ainda não estão implementadas.
+Não há teste de Android, integração com serviço/DNS do Windows ou pacote instalável porque essas partes ainda não estão implementadas. O encaminhamento em si foi exercitado apenas contra o upstream falso local.
 
 ## Principais pendências para a primeira release
 

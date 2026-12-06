@@ -19,10 +19,10 @@ Este relatório separa trabalho de engenharia, decisões pendentes e evidências
 |---|---|---|
 | `web-prototype/` | Demonstração responsiva, regras locais e simulador | Não recebe tráfego DNS nem bloqueia sites ou configurações do dispositivo |
 | `windows/Lume.Protection.Core/` | Avaliador de regras, codec DNS experimental e fluxo do Protection Lock em memória; alvo `net10.0` | Codec exercitado apenas nos smoke tests descritos; sem serviço, persistência ou integração com UI/sistema |
-| `windows/Lume.Protection.Dns/` | Proxy DNS de console para loopback; encaminha consultas permitidas e responde NXDOMAIN para regras bloqueadas | Smoke tests locais cobrem bloqueio UDP/TCP e FORMERR; encaminhamento permitido ainda não foi testado; não configura DNS do Windows nem fica ativo como serviço |
+| `windows/Lume.Protection.Dns/` | Proxy DNS de console para loopback; encaminha consultas permitidas e responde NXDOMAIN para regras bloqueadas | Smoke tests locais cobrem bloqueio e encaminhamento UDP/TCP com upstream falso e FORMERR; não configura DNS do Windows nem fica ativo como serviço |
 | `windows/Lume.Desktop/` | Casca Electron com regras/preferências locais e simulador | Não aplica bloqueios; Protection Lock é só uma preferência na interface |
 | Android | Não há projeto/app Kotlin no repositório | Nenhum fluxo de consentimento, filtragem, estado ou recuperação |
-| Testes e distribuição | Não há suíte de testes nem pacote de release | Não há evidência de funcionamento de usuário, instalador, assinatura ou atualização |
+| Testes e distribuição | Runner de smoke tests para núcleo/proxy; sem pacote de release | Faltam testes de serviço/DNS do Windows, testes Android, instalador, assinatura e atualização |
 
 O núcleo e o proxy DNS foram compilados no ambiente local com SDK .NET 10.0.404. Isso comprova que o código compila, não que a proteção esteja integrada ao sistema. O Electron permaneceu ativo no teste de inicialização, mas o conteúdo renderizado não foi confirmado visualmente. Não há release marcada ou publicada.
 
@@ -79,7 +79,7 @@ As escolhas técnicas e de experiência acima devem ser registradas como ADRs/re
 
 ### P2 — engenharia de release
 
-- Criar suíte de testes unitários para política, normalização, precedência, conflitos, persistência e transições do Protection Lock.
+- Expandir o runner de smoke tests para persistência, falhas e integração quando essas partes forem implementadas; manter cobertura de política e Protection Lock.
 - Criar testes de integração para serviço/IPC/filtro no Windows e testes de unidade/instrumentação para VPN/ciclo de vida no Android.
 - Automatizar builds reproduzíveis e checks no CI; manter logs de CI sem dados pessoais.
 - Criar empacotamento: instalador Windows e pacote Android compatíveis com a distribuição escolhida; decidir assinatura conforme o canal.
@@ -140,9 +140,9 @@ A lista exata de domínios de teste, versões/dispositivos, resultados esperados
 
 - Estado conferido nos documentos e arquivos do repositório em 5 de dezembro de 2026.
 - Build de `windows/Lume.Protection.Dns/Lume.Protection.Dns.csproj` com SDK .NET 10.0.404: êxito, 0 avisos e 0 erros; o build também compilou o núcleo referenciado.
-- Testes manuais do proxy em loopback: NXDOMAIN para regra bloqueada em UDP e TCP e FORMERR para consulta malformada. Não foram testados encaminhamento permitido, DNS do sistema, serviço Windows ou restauração de interfaces.
-- Harness temporário do núcleo: 17 casos passaram para regras, normalização/validação e fluxo em memória do Protection Lock.
+- Teste manual inicial do proxy em loopback: NXDOMAIN para regra bloqueada em UDP e TCP e FORMERR para consulta malformada. A suíte automatizada agora também cobre encaminhamento permitido com upstream falso local; DNS do sistema, serviço Windows e restauração de interfaces continuam sem teste.
+- `dotnet run --project .\tests\Lume.Protection.SmokeTests\Lume.Protection.SmokeTests.csproj`: quatro grupos passaram (política, Protection Lock, codec e integração UDP/TCP). O upstream falso usa loopback e não encaminha consultas a terceiros.
 - Checks `node --check` de `main.cjs`, `preload.cjs`, `renderer.js` e `web-prototype/app.js`, além de `npm list --depth=0`: êxito.
 - `npm start` permaneceu ativo por oito segundos após permissão temporária e localizada de leitura/execução para o AppContainer em `node_modules/electron/dist`; essa permissão foi removida. A janela não foi validada visualmente.
-- Ambiente tem SDK/runtime .NET 10 e Android Studio/SDK/ADB instalados. Não há app Android nem suíte automatizada no repositório.
+- Ambiente tem SDK/runtime .NET 10 e Android Studio/SDK/ADB instalados. O runner não cobre serviço/DNS do sistema nem Android, pois essas integrações ainda não existem.
 - Não há instalador, pacote Android, assinatura, versão marcada ou release publicada.

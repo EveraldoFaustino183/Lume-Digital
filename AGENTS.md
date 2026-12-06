@@ -33,4 +33,5 @@ Filtragem DNS atua em nomes de domínio, não em caminhos ou conteúdo de págin
 - Manter alterações pequenas, legíveis e documentadas. Validar entradas e evitar dependências desnecessárias.
 - Não inventar decisões pendentes, estado de implementação ou resultados de testes.
 - Sempre executar os testes e checks relevantes depois de alterações de código; se não houver suíte automatizada para um componente, executar verificações de runtime disponíveis e registrar claramente o que ficou sem cobertura.
+- Runner persistente do núcleo/proxy: `dotnet run --project .\tests\Lume.Protection.SmokeTests\Lume.Protection.SmokeTests.csproj`.
 - Não fazer commit, push, publicar ou distribuir sem pedido explícito do usuário.

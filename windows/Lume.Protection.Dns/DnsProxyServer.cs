@@ -21,13 +21,23 @@ public sealed class DnsProxyServer
         IPEndPoint listenEndpoint,
         IPEndPoint upstreamEndpoint,
         IReadOnlyList<DomainRule> rules)
+        : this(listenEndpoint, upstreamEndpoint, rules, allowLoopbackUpstreamForTesting: false)
+    {
+    }
+
+    internal DnsProxyServer(
+        IPEndPoint listenEndpoint,
+        IPEndPoint upstreamEndpoint,
+        IReadOnlyList<DomainRule> rules,
+        bool allowLoopbackUpstreamForTesting)
     {
         if (!IPAddress.IsLoopback(listenEndpoint.Address))
         {
             throw new ArgumentException("The development proxy must listen on loopback only.", nameof(listenEndpoint));
         }
 
-        if (IPAddress.IsLoopback(upstreamEndpoint.Address))
+        if (IPAddress.IsLoopback(upstreamEndpoint.Address) &&
+            (!allowLoopbackUpstreamForTesting || listenEndpoint.Equals(upstreamEndpoint)))
         {
             throw new ArgumentException("The upstream resolver cannot be a loopback address.", nameof(upstreamEndpoint));
         }
