@@ -6,14 +6,17 @@ Lume Digital é um projeto comunitário de bem-estar digital em desenvolvimento.
 
 ## Direção técnica
 
-- Windows: interface Electron e serviço de proteção separado em C#/.NET.
-- Android: aplicativo nativo em Kotlin.
+- Windows: interface Electron e serviço C#/.NET com proxy DNS local. A configuração DNS do sistema deve ser explícita e reversível.
+- Android: aplicativo Kotlin com `VpnService` local, mediante consentimento do sistema.
+- Protection Lock: atrasar mudanças que reduzam a proteção; permitir mudanças para maior proteção imediatamente. Duração do atraso ainda TBD.
 - A pasta `web-prototype/` é uma demonstração educativa. Suas simulações não bloqueiam tráfego nem protegem configurações do sistema.
-- O núcleo `windows/Lume.Protection.Core/` avalia regras de domínio e modela o fluxo do Protection Lock em memória; ainda não integra DNS, Windows Service, persistência ou IPC.
+- `windows/Lume.Protection.Core/` avalia regras, contém codec DNS experimental e modela o Protection Lock em memória; ainda não recebe tráfego do sistema, não é Windows Service e não tem persistência/IPC.
+- As escolhas de arquitetura acima foram aceitas para o MVP, mas ainda não estão implementadas. Consulte `docs/decisions/` e `docs/STATUS.md`.
 
 ## Privacidade e autonomia
 
 - Priorizar processamento local. MVP sem contas, nuvem, telemetria ou histórico de URLs/consultas DNS.
+- Consultas permitidas podem ser encaminhadas ao resolvedor configurado; documentar que esse resolvedor recebe os nomes consultados. Não afirmar que nenhuma consulta sai do aparelho.
 - Não inspecionar conteúdo HTTPS nem instalar certificado raiz.
 - Contato de segurança é opcional, informado e de poderes limitados; nunca recebe histórico de navegação.
 - Protection Lock cria fricção para mudanças impulsivas, não deve impedir recuperação ou remoção pelo titular do dispositivo.
@@ -29,5 +32,5 @@ Filtragem DNS atua em nomes de domínio, não em caminhos ou conteúdo de págin
 - Inspecionar o estado e o diff do repositório antes de editar; preservar mudanças existentes.
 - Manter alterações pequenas, legíveis e documentadas. Validar entradas e evitar dependências desnecessárias.
 - Não inventar decisões pendentes, estado de implementação ou resultados de testes.
-- Quando verificação for solicitada, executar os checks relevantes e relatar exatamente o que foi executado.
+- Sempre executar os testes e checks relevantes depois de alterações de código; se não houver suíte automatizada para um componente, executar verificações de runtime disponíveis e registrar claramente o que ficou sem cobertura.
 - Não fazer commit, push, publicar ou distribuir sem pedido explícito do usuário.

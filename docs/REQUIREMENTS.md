@@ -19,16 +19,16 @@ Projeto de extensão para apoiar voluntariamente pessoas e comunidades na reduç
 - **Estado:** mostrar ativo, pausado, requer atenção ou erro e orientar correção.
 - **Bloqueio:** aplicar política local de domínios/categoria adulta. Política padrão, lista e origem ainda são TBD.
 - **Transparência:** explicar discretamente o bloqueio e permitir relatar/revisar falso positivo.
-- **Protection Lock:** recurso voluntário com período de espera e confirmação clara. Cria fricção; não promete resistir a administrador com controle do dispositivo.
+- **Protection Lock:** atrasar toda mudança que reduza a proteção; permitir endurecer regras imediatamente. Exibir espera e confirmação claramente. Duração ainda TBD. Cria fricção; não promete resistir a administrador com controle do dispositivo.
 - **Recuperação:** titular recupera configurações e remove o produto por fluxo documentado, sem depender de terceiro.
 - **Contato de confiança:** opcional e não deve receber histórico. Se implementado, requer consentimento específico, poder limitado e revogação.
-- **Privacidade:** processamento local; sem conta, nuvem, telemetria ou histórico de URLs no MVP.
+- **Privacidade:** sem conta, nuvem, telemetria ou histórico de URLs/consultas DNS no MVP. A avaliação é local; consultas permitidas podem ser encaminhadas ao resolvedor configurado, que verá os nomes consultados. A interface deve informar esse fluxo.
 - **Listas:** mostrar origem/data de atualização, tratar falhas e oferecer reversão.
 
 ### Plataforma
 
-- **Windows:** UI Electron e serviço C#/.NET separado. Fechar UI não deve encerrar proteção. Instalação/remoção exige ação explícita e privilégios mínimos possíveis.
-- **Android:** app Kotlin e APIs oficiais. `VpnService` é opção a validar: requer consentimento do sistema, pode conflitar com outra VPN e pode ser revogado/encerrado pelo sistema. Exibir cobertura degradada quando necessário.
+- **Windows:** UI Electron e serviço C#/.NET com proxy DNS local. Fechar UI não deve encerrar proteção. Alterar DNS do sistema exige ação explícita, privilégios adequados e reversão.
+- **Android:** app Kotlin com `VpnService` local, mediante consentimento do usuário; pode conflitar com outra VPN e ser revogado/encerrado pelo sistema. Exibir cobertura degradada quando necessário.
 
 ## Fora do MVP
 
@@ -36,7 +36,7 @@ Sincronização, contas, painel web/administrativo, monitoramento remoto, relat�
 
 ## Requisitos não funcionais
 
-- Não registrar/transmitir URLs, consultas DNS associadas a pessoas ou conteúdo visitado.
+- Não reter nem enviar histórico de URLs/consultas DNS ou conteúdo visitado. Consultas permitidas podem ser encaminhadas ao resolvedor escolhido; divulgar esse fluxo sem prometer que o resolvedor não as observa.
 - Validar entradas e listas; proteger comunicação local; não aceitar configuração privilegiada sem autorização.
 - Detectar perda de permissão, encerramento do serviço e falha de atualização; mostrar cobertura reduzida.
 - Filtragem sem atrasos perceptíveis; definir metas após protótipos e medições.
@@ -58,9 +58,9 @@ Sincronização, contas, painel web/administrativo, monitoramento remoto, relat�
 ## Decisões em aberto
 
 - Nome/identidade; lista e taxonomia de categorias, licença, revisão e atualização.
-- Mecanismo Windows (DNS local, proxy ou outra opção), privilégios e reversão.
-- Android: `VpnService`, DNS privado ou outra opção permitida; compatibilidade com VPNs e versões.
-- Modelo de Protection Lock, atraso e salvaguardas contra coerção/perda de segredo.
+- Gestão do resolvedor já configurado por interface/mudança de rede e comportamento em falhas.
+- Detalhes de rotas/tráfego do `VpnService`, compatibilidade com VPNs e versões Android suportadas.
+- Duração e persistência do Protection Lock, recuperação e salvaguardas contra coerção/perda de acesso.
 - Se contato de confiança entra no MVP; poderes e revogação sem revelar atividade.
 - Versões mínimas, dispositivos de teste, distribuição, suporte e licença.
 - Consentimento, proteção de dados, acessibilidade e avaliação ética do piloto comunitário.

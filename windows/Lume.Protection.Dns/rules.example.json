@@ -1,0 +1,10 @@
+[
+  {
+    "domain": "example.com",
+    "action": "Block"
+  },
+  {
+    "domain": "allowed.example.com",
+    "action": "Allow"
+  }
+]

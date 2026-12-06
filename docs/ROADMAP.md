@@ -1,19 +1,21 @@
 # Roadmap da primeira release
 
-**Meta:** MVP utilizável por pessoas em Windows e Android, com bloqueio efetivo e Protection Lock implementados nas duas plataformas. Sem datas definidas. O MVP não está pronto; todas as etapas abaixo são trabalho futuro até haver evidência revisável.
+**Meta:** MVP utilizável por pessoas em Windows e Android, com bloqueio efetivo e Protection Lock implementados nas duas plataformas. **Prazo informado pelo responsável do projeto:** 11 de dezembro de 2026; é uma meta, não altera os critérios de go/no-go. O MVP não está pronto; todas as etapas abaixo são trabalho futuro até haver evidência revisável.
 
-## 0. Fechar decisões que afetam segurança e distribuição
+## 0. Fechar detalhes que afetam segurança e distribuição
 
+- Arquiteturas selecionadas: proxy DNS local em C#/.NET no Windows; `VpnService` local em Kotlin no Android; espera para mudanças que enfraqueçam a proteção. Os ADRs registram limites e itens ainda não definidos.
+- Definir resolvedor DNS, tratamento de consultas permitidas e comportamento em falha/degradação.
 - Definir política e fonte inicial das categorias/domínios, atualização, tratamento de falsos positivos e reversão.
-- Definir o comportamento do Protection Lock: o que entra em espera, duração, como cancelar, confirmar, recuperar e remover.
+- Definir duração do Protection Lock, persistência, como cancelar, confirmar, recuperar e remover.
 - Definir versões mínimas de Windows e Android, dispositivos para validação, distribuição e licença.
 - Registrar modelo de ameaça e limites de proteção contra coerção e uso em dispositivos de terceiros.
 
-**Saída:** decisões registradas em requisitos/ADRs; pendências continuam visíveis e não são preenchidas por suposição.
+**Saída:** detalhes pendentes registrados em requisitos/ADRs; mecanismos escolhidos são tratados como decisões de arquitetura, não como código já existente.
 
 ## 1. Prova técnica Windows
 
-- Escolher e medir o mecanismo de filtragem de domínio; não inspecionar HTTPS nem instalar certificado raiz.
+- Provar o proxy DNS local escolhido e medir filtragem de domínio; não inspecionar HTTPS nem instalar certificado raiz.
 - Implementar o serviço C#/.NET, política local persistente e IPC restrito da UI Electron.
 - Aplicar configurações de rede apenas por um fluxo explícito, reversível e documentado; apresentar falha/degradação quando a cobertura não existir.
 - Validar VPNs, DNS cifrado, DNS do navegador, IP direto, reinício, falhas e desinstalação limpa.
@@ -23,7 +25,7 @@
 
 ## 2. Prova técnica Android
 
-- Criar app nativo Kotlin e escolher a integração permitida pelo Android; validar `VpnService` local se mantida como opção.
+- Criar app nativo Kotlin e provar a integração `VpnService` escolhida.
 - Solicitar consentimento do sistema de forma clara; respeitar VPN existente, revogação, encerramento pelo sistema e restrições de bateria.
 - Implementar política e Protection Lock no escopo que o app pode realmente controlar, sem prometer impedir desinstalação ou ação do titular/admin.
 - Testar perda de permissão, troca de rede, reinício, VPN concorrente, falha e recuperação.

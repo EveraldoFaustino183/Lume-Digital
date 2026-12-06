@@ -7,9 +7,9 @@
 
 ## 1. Resumo executivo
 
-A primeira release pretendida deve oferecer bloqueio efetivo e Protection Lock em Windows e Android. O repositório ainda não chega a esse ponto: tem demonstração web, um núcleo C# isolado e uma interface Electron inicial; não há filtragem de tráfego integrada, serviço Windows, app Android, recuperação validada ou pacotes de distribuição.
+A primeira release pretendida deve oferecer bloqueio efetivo e Protection Lock em Windows e Android. O repositório ainda não chega a esse ponto: há um proxy DNS de loopback em prova de conceito, mas ele não está conectado ao tráfego do sistema; faltam serviço Windows, app Android, Protection Lock aplicado à política, recuperação validada e pacotes de distribuição.
 
-O próximo passo recomendado é fechar as decisões de filtragem e privacidade e então construir uma prova vertical no Windows — interface, serviço, bloqueio real, estado e recuperação — aproveitando o código já existente. Depois, aplicar os critérios equivalentes ao app Android. Essa ordem é uma proposta de execução; **ambas as plataformas continuam obrigatórias para a release escolhida**.
+As escolhas de arquitetura agora são: proxy DNS local no serviço .NET para Windows, `VpnService` local para Android e espera para todas as mudanças que enfraqueçam a proteção. O próximo passo é fechar detalhes ainda abertos e construir uma prova vertical no Windows — interface, serviço, bloqueio real, estado e recuperação. Depois, aplicar os critérios equivalentes ao app Android. Essa ordem é uma proposta; **ambas as plataformas continuam obrigatórias para a release escolhida**.
 
 Este relatório separa trabalho de engenharia, decisões pendentes e evidências exigidas. “Pronto” significa que os critérios de saída foram demonstrados em cada sistema suportado, não apenas que o projeto compila ou abre.
 
@@ -18,22 +18,23 @@ Este relatório separa trabalho de engenharia, decisões pendentes e evidências
 | Componente | Estado observado | O que isso ainda não faz |
 |---|---|---|
 | `web-prototype/` | Demonstração responsiva, regras locais e simulador | Não recebe tráfego DNS nem bloqueia sites ou configurações do dispositivo |
-| `windows/Lume.Protection.Core/` | Avaliador de regras e fluxo do Protection Lock em memória; alvo `net10.0` | Não é serviço Windows, não persiste política, não altera/filtra rede e não está conectado à UI |
+| `windows/Lume.Protection.Core/` | Avaliador de regras, codec DNS experimental e fluxo do Protection Lock em memória; alvo `net10.0` | Codec exercitado apenas nos smoke tests descritos; sem serviço, persistência ou integração com UI/sistema |
+| `windows/Lume.Protection.Dns/` | Proxy DNS de console para loopback; encaminha consultas permitidas e responde NXDOMAIN para regras bloqueadas | Smoke tests locais cobrem bloqueio UDP/TCP e FORMERR; encaminhamento permitido ainda não foi testado; não configura DNS do Windows nem fica ativo como serviço |
 | `windows/Lume.Desktop/` | Casca Electron com regras/preferências locais e simulador | Não aplica bloqueios; Protection Lock é só uma preferência na interface |
 | Android | Não há projeto/app Kotlin no repositório | Nenhum fluxo de consentimento, filtragem, estado ou recuperação |
 | Testes e distribuição | Não há suíte de testes nem pacote de release | Não há evidência de funcionamento de usuário, instalador, assinatura ou atualização |
 
-O usuário relatou que compilou o núcleo C# com SDK .NET 11.0.100. Isso comprova um build local do núcleo, não a integração nem o funcionamento da proteção. A interface Electron foi iniciada, mas seu conteúdo renderizado não foi confirmado visualmente. Não há release marcada ou publicada.
+O núcleo e o proxy DNS foram compilados no ambiente local com SDK .NET 10.0.404. Isso comprova que o código compila, não que a proteção esteja integrada ao sistema. O Electron permaneceu ativo no teste de inicialização, mas o conteúdo renderizado não foi confirmado visualmente. Não há release marcada ou publicada.
 
 ## 3. Bloqueadores prioritários
 
-### P0 — decisões necessárias para desenhar a proteção
+### P0 — detalhes que ainda bloqueiam uma implementação segura
 
-1. **Modelo de filtragem:** escolher como cada plataforma recebe e filtra consultas por domínio, qual tráfego cobre e como detecta que a cobertura se perdeu.
-2. **Privacidade do DNS:** definir se consultas permitidas são respondidas localmente ou encaminhadas a outro resolvedor. Um filtro local pode ainda encaminhar consultas DNS para fora do aparelho; portanto “processamento local” não significa automaticamente “nenhuma consulta transmitida”. Definir o destino, retenção conhecida, informação ao usuário e redação exata da promessa de privacidade. O MVP não deve guardar histórico de consultas nem telemetria.
-3. **Política de bloqueio:** escolher categorias/domínios iniciais, fonte, licença/condições de uso, frequência de atualização, revisão de falsos positivos, modo offline e rollback.
-4. **Semântica do Protection Lock:** especificar que mudanças ficam em espera, duração, cancelamento, confirmação, recuperação e remoção. Deve criar fricção voluntária; não derrotar administrador/root nem impedir o titular de recuperar o dispositivo.
-5. **Escopo de uso:** deixar claro se o MVP é para a própria pessoa e participação voluntária. Monitoramento de terceiros e controle parental completo estão fora do escopo atual. Decidir se contato de segurança fica fora do MVP ou entra com consentimento e poderes limitados.
+1. **Resolvedor e privacidade do DNS:** a prova de conceito usa o resolvedor já configurado na rede, com opção explícita de upstream. Formalizar seleção por interface e mudanças de rede. Um filtro local pode enviar nomes consultados para fora do aparelho; informar esse fluxo. O Lume não deve reter histórico nem telemetria.
+2. **Política de bloqueio:** escolher categorias/domínios iniciais, fonte, licença/condições de uso, frequência de atualização, revisão de falsos positivos, modo offline e rollback.
+3. **Falha do filtro:** decidir fail-open ou fail-closed, estado apresentado e como recuperar conectividade sem perder as regras.
+4. **Protection Lock:** o princípio está escolhido — esperar para mudanças que reduzam proteção e permitir endurecimento imediato. Faltam duração, persistência, cancelamento, confirmação e forma de recuperação/remoção.
+5. **Escopo de uso:** deixar claro que o uso é voluntário. Monitoramento de terceiros e controle parental completo estão fora do escopo atual. Contato de segurança não é necessário para o MVP e permanece opcional/TBD.
 6. **Suporte de release:** definir versões mínimas de Windows/Android, dispositivos de teste, canal de distribuição, licença, nome público, atualização e canal de suporte.
 
 As escolhas técnicas e de experiência acima devem ser registradas como ADRs/requisitos. Itens ainda TBD não devem aparecer como promessa na interface ou na apresentação do produto.
@@ -44,7 +45,7 @@ As escolhas técnicas e de experiência acima devem ser registradas como ADRs/re
 
 - Criar o serviço C#/.NET separado que continua ativo sem a janela Electron.
 - Persistir política de forma versionada, validar entradas e proteger permissões dos arquivos.
-- Implementar o filtro de domínio decidido e conectá-lo à política; não inspecionar HTTPS nem instalar certificado raiz.
+- Validar o proxy DNS local de loopback em execução e conectá-lo à política; depois integrá-lo ao serviço e configuração reversível. Não inspecionar HTTPS nem instalar certificado raiz.
 - Conectar Electron ao serviço por IPC local enumerado, validado e autenticado/autorizado; nunca aceitar comandos arbitrários da UI.
 - Projetar instalação e configuração de rede com privilégios explícitos, reversão documentada e restauração das configurações anteriores gerenciadas.
 - Informar estado real: protegido, pausado, degradado ou erro. Fechar a UI não deve aparentar desligar o serviço.
@@ -53,8 +54,7 @@ As escolhas técnicas e de experiência acima devem ser registradas como ADRs/re
 
 #### Android
 
-- Criar app nativo Kotlin e decidir entre `VpnService` local ou alternativa suportada.
-- Se usar `VpnService`, implementar consentimento do sistema, serviço/notificação exigidos, ciclo de vida, troca de rede e comunicação clara sobre conflito com VPN existente, revogação e encerramento pelo sistema.
+- Criar app nativo Kotlin e provar `VpnService` local, incluindo consentimento do sistema, serviço/notificação exigidos, ciclo de vida, troca de rede e comunicação clara sobre conflito com VPN existente, revogação e encerramento pelo sistema.
 - Implementar filtragem real, persistência local e estado que corresponda à permissão/cobertura do sistema.
 - Aplicar Protection Lock apenas às mudanças sob controle do app. Não prometer impedir desinstalação, revogação do usuário ou ação de administrador/root.
 - Testar em dispositivos/versões escolhidos: reinício, bateria, VPN concorrente, perda de permissão, falha de rede e recuperação.
@@ -101,8 +101,8 @@ A lista exata de domínios de teste, versões/dispositivos, resultados esperados
 
 ## 5. Ordem de execução proposta
 
-1. **Fechar decisões P0** e escrever ADRs para DNS/filtragem, fonte das listas, Protection Lock, resolver/privacidade e canais de release.
-2. **Windows vertical slice**: política persistente → serviço .NET → bloqueio verificável → Electron consultando estado → Protection Lock real → recuperação/rollback.
+1. **Fechar detalhes P0**: fontes das listas, comportamento em falha, duração/recuperação do Lock e canais de release. O upstream inicial é o DNS já configurado na rede, mas sua gestão por interface precisa ser especificada.
+2. **Windows vertical slice**: validar proxy local → serviço .NET → configuração DNS reversível → Electron consultando estado → Protection Lock real → recuperação/rollback.
 3. **Android vertical slice**: app Kotlin → consentimento e integração escolhida → bloqueio verificável → estado → Protection Lock limitado → revogação/recuperação.
 4. **Confiabilidade e privacidade**: testes automatizados, falsos positivos, falhas, ciclo de vida, acessibilidade e inspeção de dados nas duas plataformas.
 5. **Piloto e release candidate**: pacotes, documentação, revisão de dependências/segurança, piloto voluntário e correção de bloqueadores.
@@ -110,7 +110,7 @@ A lista exata de domínios de teste, versões/dispositivos, resultados esperados
 
 ## 6. Critérios de saída — go/no-go
 
-- [ ] Windows e Android têm bloqueio efetivo integrado; não apenas simulador ou regra em memória.
+- [ ] Windows e Android têm bloqueio efetivo integrado; o proxy Windows local ainda não conta como bloqueio do sistema até haver serviço e configuração DNS reversível.
 - [ ] Protection Lock controla as mudanças prometidas e sua espera/recuperação foi testada em ambos.
 - [ ] Instalação, atualização, reinício, falha, recuperação e remoção funcionam nos sistemas suportados.
 - [ ] Estado mostrado corresponde ao estado real do filtro/serviço/VPN; perda de cobertura nunca aparece como “protegido”.
@@ -127,10 +127,11 @@ A lista exata de domínios de teste, versões/dispositivos, resultados esperados
 ## 7. Decisões ainda abertas
 
 - Nome final (Lume Digital permanece nome de trabalho).
-- Mecanismo de filtragem em cada sistema e versões mínimas suportadas.
-- Resolver DNS e tratamento das consultas permitidas; promessa de privacidade compatível com esse fluxo.
+- Gestão do upstream DNS por interface e mudanças de rede; o padrão é preservar o resolvedor já configurado, sem fixar provedor externo.
+- Comportamento em falha do filtro (fail-open/fail-closed).
+- Rotas/escopo do `VpnService` e versões mínimas suportadas.
 - Categorias, fonte/licença das listas, atualização e política contra falso positivo.
-- Escopo/duração do Protection Lock e caminho de recuperação.
+- Duração, persistência e fluxo de recuperação do Protection Lock.
 - Contato de segurança no MVP ou posterior; a opção permanece sem implementação.
 - Distribuição, assinatura, licença, suporte e canal de atualização.
 - Dispositivos de validação e desenho/consentimento do piloto comunitário.
@@ -138,7 +139,10 @@ A lista exata de domínios de teste, versões/dispositivos, resultados esperados
 ## 8. Evidência e limitações deste relatório
 
 - Estado conferido nos documentos e arquivos do repositório em 5 de dezembro de 2026.
-- Build do núcleo C# com SDK .NET 11.0.100 foi relatado pelo usuário; não foi repetido nesta revisão.
-- A inicialização Electron foi observada anteriormente, mas o conteúdo renderizado não foi verificado visualmente nesta revisão.
-- Não há suíte automatizada nem resultados completos de teste registrados.
+- Build de `windows/Lume.Protection.Dns/Lume.Protection.Dns.csproj` com SDK .NET 10.0.404: êxito, 0 avisos e 0 erros; o build também compilou o núcleo referenciado.
+- Testes manuais do proxy em loopback: NXDOMAIN para regra bloqueada em UDP e TCP e FORMERR para consulta malformada. Não foram testados encaminhamento permitido, DNS do sistema, serviço Windows ou restauração de interfaces.
+- Harness temporário do núcleo: 17 casos passaram para regras, normalização/validação e fluxo em memória do Protection Lock.
+- Checks `node --check` de `main.cjs`, `preload.cjs`, `renderer.js` e `web-prototype/app.js`, além de `npm list --depth=0`: êxito.
+- `npm start` permaneceu ativo por oito segundos após permissão temporária e localizada de leitura/execução para o AppContainer em `node_modules/electron/dist`; essa permissão foi removida. A janela não foi validada visualmente.
+- Ambiente tem SDK/runtime .NET 10 e Android Studio/SDK/ADB instalados. Não há app Android nem suíte automatizada no repositório.
 - Não há instalador, pacote Android, assinatura, versão marcada ou release publicada.
